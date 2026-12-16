@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Kamrul Hasan · iOS & Android Engineer</title>
+<meta name="description" content="Md. Kamrul Hasan: mobile engineer (iOS & Android) with 10 years of experience. Built MyRobi, My Cirkle, Pathao and Deligram. Founder of MKHG Lab, with 26 published apps.">
+<meta property="og:title" content="Md. Kamrul Hasan · iOS & Android Engineer">
+<meta property="og:description" content="10 years shipping mobile apps. Founder of MKHG Lab, with 26 apps on the App Store and Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kamrul-cse.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>KH</text></svg>">
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#f6f7fb; --card:#ffffff; --text:#111827; --muted:#5b6474;
+    --line:#e6e8ef; --accent:#4f46e5; --accent2:#0ea5e9; --chip:#eef0ff; --chipText:#3730a3;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0b0d12; --bg2:#11141b; --card:#151923; --text:#e8eaf0; --muted:#9aa3b2;
+      --line:#232836; --accent:#8b8cff; --accent2:#38bdf8; --chip:#1e2140; --chipText:#c7c8ff;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);
+      backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .brand{font-weight:700;color:var(--text);letter-spacing:-.01em}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav ul a{color:var(--muted);font-size:.94rem;font-weight:500}
+  nav ul a:hover{color:var(--text);text-decoration:none}
+  @media (max-width:720px){nav ul{display:none}}
+
+  /* hero */
+  .hero{padding:88px 0 64px;background:
+        radial-gradient(800px 360px at 85% -10%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%),
+        radial-gradient(600px 300px at -10% 10%,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 70%)}
+  .hero .grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .hero img.avatar{width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:var(--shadow)}
+  .eyebrow{display:inline-block;font-size:.85rem;font-weight:600;color:var(--chipText);background:var(--chip);
+           padding:4px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:0 0 16px;letter-spacing:-.03em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:620px;margin:0 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.95rem;
+       border:1px solid var(--line);color:var(--text);background:var(--card)}
+  .btn:hover{text-decoration:none;border-color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn svg{width:18px;height:18px}
+  @media (max-width:720px){.hero{padding:56px 0 40px}.hero .grid{grid-template-columns:1fr}.hero img.avatar{width:120px;height:120px;order:-1}}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.8rem;letter-spacing:-.02em;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.9rem}
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* sections */
+  section{padding:72px 0}
+  section.alt{background:var(--bg2)}
+  h2{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 36px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .skill h3{margin:0 0 12px;font-size:1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.82rem;font-weight:500;background:var(--chip);color:var(--chipText);padding:4px 10px;border-radius:999px}
+
+  /* timeline */
+  .timeline{position:relative;margin-left:8px}
+  .timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .job{position:relative;padding:0 0 32px 32px}
+  .job::before{content:"";position:absolute;left:-6px;top:6px;width:14px;height:14px;border-radius:50%;
+               background:var(--card);border:3px solid var(--accent)}
+  .job .when{font-size:.85rem;font-weight:600;color:var(--accent)}
+  .job h3{margin:2px 0 4px;font-size:1.15rem}
+  .job p{margin:0 0 10px;color:var(--muted)}
+  .job ul{margin:0;padding-left:18px}
+  .job li{margin:4px 0}
+
+  /* apps */
+  .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .app{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+       box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+  .app:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+  .app img{width:64px;height:64px;border-radius:15px;flex:none;background:var(--bg2);border:1px solid var(--line)}
+  .app h3{margin:0;font-size:1.02rem}
+  .app p{margin:2px 0 10px;color:var(--muted);font-size:.9rem}
+  .stores{display:flex;gap:8px;flex-wrap:wrap}
+  .store{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:8px;border:1px solid var(--line);color:var(--text);display:inline-flex;gap:6px;align-items:center}
+  .store:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+  .store svg{width:13px;height:13px}
+  .more{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+
+  /* oss */
+  .oss{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+  .repo:hover{text-decoration:none;border-color:var(--accent)}
+  .repo h3{margin:0 0 6px;font-size:1rem;display:flex;align-items:center;gap:8px}
+  .repo h3 svg{width:16px;height:16px;color:var(--muted)}
+  .repo p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+  .repo small{color:var(--muted);font-size:.8rem}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+  /* pubs */
+  .pubs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .pubs li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact .btns{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.88rem;text-align:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Kamrul Hasan</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#open-source">Open source</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow">iOS & Android Engineer · Dhaka, Bangladesh</span>
+        <h1>Hi, I'm <span class="grad">Md. Kamrul Hasan</span>.<br>I build mobile apps from scratch.</h1>
+        <p class="lead">For 10 years I've been the engineer who starts the app: the first iOS engineer at Pathao and Deligram, and the one who started MyRobi and My Cirkle for Robi Axiata. I also run <b>MKHG Lab</b>, my own studio, with 26 published apps.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:mhgolap11@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+          <a class="btn" href="https://github.com/kamrul-cse">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+          <a class="btn" href="#apps">See my apps ↓</a>
+        </div>
+      </div>
+      <img class="avatar" src="https://github.com/kamrul-cse.png?size=360" alt="Md. Kamrul Hasan">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>10+</b><span>years in mobile</span></div>
+      <div class="stat"><b>26</b><span>apps published</span></div>
+      <div class="stat"><b>6</b><span>major apps started from scratch</span></div>
+      <div class="stat"><b>5</b><span>research papers</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Tech stack</h2>
+    <p class="sub">What I use day to day.</p>
+    <div class="skills">
+      <div class="skill"><h3>iOS</h3><div class="chips">
+        <span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">Objective-C</span><span class="chip">Combine</span>
+        <span class="chip">RxSwift</span><span class="chip">CoreData</span><span class="chip">MVVM-C</span></div></div>
+      <div class="skill"><h3>Android</h3><div class="chips">
+        <span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Jetpack</span><span class="chip">Coroutines</span><span class="chip">SQLite</span></div></div>
+      <div class="skill"><h3>Cross-platform & cloud</h3><div class="chips">
+        <span class="chip">Flutter / Dart</span><span class="chip">Firebase</span><span class="chip">Remote Config</span><span class="chip">Push notifications</span></div></div>
+      <div class="skill"><h3>Also</h3><div class="chips">
+        <span class="chip">Socket.IO</span><span class="chip">MQTT</span><span class="chip">Payments</span><span class="chip">VPN</span>
+        <span class="chip">Camera & media</span><span class="chip">On-device OCR</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Most of these apps I started from an empty Xcode project.</p>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">Sep 2020 – Present</div>
+        <h3>Portonics Ltd.</h3>
+        <ul>
+          <li><b>MyRobi</b> and <b>My Cirkle</b> for Robi Axiata: started both from scratch in SwiftUI, and I lead their iOS teams</li>
+          <li><b>Dtac</b> for Telenor Thailand: started from scratch and still develop it with the team</li>
+          <li><b>Atom</b> for Telenor Myanmar: added features to the existing app</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Aug 2019 – Aug 2020</div>
+        <h3>Deligram</h3>
+        <p>First iOS engineer. Built the e-commerce app from scratch.</p>
+      </div>
+      <div class="job">
+        <div class="when">Feb 2017 – Jul 2019</div>
+        <h3>Pathao</h3>
+        <p>First iOS engineer. Built the ride-sharing app from scratch, with real-time tracking over Socket.IO and MQTT, plus payments.</p>
+      </div>
+      <div class="job">
+        <div class="when">May 2016 – Jan 2017</div>
+        <h3>Maya Digital Health</h3>
+        <p>Lead iOS developer. Guided the team and built the app from scratch.</p>
+      </div>
+      <div class="job" style="padding-bottom:0">
+        <div class="when">2013 – Present</div>
+        <h3>MKHG Lab (founder)</h3>
+        <p>My own R&D studio, where I build indie apps and open-source libraries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <h2>My apps</h2>
+    <p class="sub">Published under MKHG Lab: 6 on the App Store and 20 on Google Play.</p>
+    <div class="apps" id="appGrid"></div>
+    <div class="more">
+      <a class="btn" href="https://apps.apple.com/nz/developer/md-kamrul-hasan/id6784673455">All iOS apps →</a>
+      <a class="btn" href="https://play.google.com/store/apps/developer?id=MKHG+Lab">All 20 Android apps →</a>
+    </div>
+  </div>
+</section>
+
+<section id="open-source" class="alt">
+  <div class="wrap">
+    <h2>Open source</h2>
+    <p class="sub">Libraries on <a href="https://github.com/MKHGLab">@MKHGLab</a>, and samples on <a href="https://github.com/kamrul-cse">@kamrul-cse</a>.</p>
+    <div class="oss" id="ossGrid"></div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research publications</h2>
+    <p class="sub">From my time at KUET (B.Sc. Engg. in Computer Science & Engineering).</p>
+    <ul class="pubs">
+      <li>New Method for Road Surface Detection</li>
+      <li>Student Attendance System</li>
+      <li>Performance Evaluation of Random Forest and Artificial Neural Network for Liver Disorder</li>
+      <li>Cancer Prediction by Support Vector Machine & Nearest Neighbors</li>
+      <li>Cancer Prediction by Multigene Genetic Programming</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="alt contact">
+  <div class="wrap">
+    <h2>Let's build something</h2>
+    <p class="sub">Open to interesting mobile projects, consulting and collaboration.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:mhgolap11@gmail.com">mhgolap11@gmail.com</a>
+      <a class="btn" href="https://github.com/kamrul-cse">GitHub</a>
+      <a class="btn" href="https://github.com/MKHGLab">MKHG Lab</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Md. Kamrul Hasan · MKHG Lab</div>
+</footer>
+
+<script>
+  const P = id => 'https://play-lh.googleusercontent.com/' + id + '=s128';
+  const A = 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource';
+  const apple = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46a4.24 4.24 0 0 0-3.34-1.8c-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79a4.45 4.45 0 0 0-3.77 2.28c-1.61 2.79-.41 6.92 1.16 9.18.77 1.1 1.68 2.35 2.88 2.3 1.16-.05 1.6-.75 3-.75s1.8.75 3.01.72c1.25-.02 2.04-1.12 2.8-2.23a9.9 9.9 0 0 0 1.27-2.6 4.03 4.03 0 0 1-2.49-3.68ZM14.07 5.85A4.1 4.1 0 0 0 15.04 3a4.18 4.18 0 0 0-2.7 1.4 3.9 3.9 0 0 0-1 2.8 3.46 3.46 0 0 0 2.73-1.35Z"/></svg>';
+  const play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.36-.2-.6-.6-.6-1.07V2.87c0-.46.24-.87.6-1.07Zm11.3 9.1L5.3 1.3l12.03 6.9-2.43 2.7Zm0 2.2 2.43 2.7L5.3 22.7l9.6-9.6Zm3.8-4.1 2.7 1.55c.8.46.8 1.62 0 2.08l-2.7 1.55-2.62-2.18 2.62-3Z"/></svg>';
+
+  const apps = [
+    {name:'RevEx Expense Tracker', desc:'Spending, budgets & insights', icon:A+'221/v4/5b/7e/31/5b7e31b5-5ad7-8889-1dc0-55563753b3fc/Placeholder.mill/256x256Icon.ApSiOS01-75.webp',
+     ios:'https://apps.apple.com/nz/app/revex-money-expense-tracker/id6786985597', android:'com.mkhglab.revex'},
+    {name:'DocuScan', desc:'Scan, OCR & sign, all on-device', icon:A+'221/v4/ea/df/da/eadfda3e-8b5d-23e1-5a7f-18680517ed16/Placeholder.mill/256x256Icon.ApSiOS01-75.webp',
+     ios:'https://apps.apple.com/nz/app/docuscan-ai-based-camscanner/id6785069572', android:'com.mkhglab.camscanner'},
+    {name:'Azan: Prayer Times & Qibla', desc:'Accurate prayer times, Azan & Qibla', icon:A+'211/v4/d9/21/c1/d921c197-0983-777c-e9dc-87f0097bcb1d/Placeholder.mill/256x256Icon.ApSiOS01-75.webp',
+     ios:'https://apps.apple.com/nz/app/azan-muslim-prayer-time/id6786794851', android:'com.mkhglab.azan'},
+    {name:'Patrika', desc:'All Bangladeshi newspapers in one app', icon:A+'211/v4/35/c7/18/35c718e6-91a8-0516-9bad-aa17abb83ee0/Placeholder.mill/256x256Icon.ApSiOS01-75.webp',
+     ios:'https://apps.apple.com/nz/app/patrika/id6800798594', android:'com.mkhglab.newspaper'},
+    {name:'Nurani Quran Audio', desc:'Read and listen to the Quran', icon:A+'221/v4/22/05/b6/2205b6d9-a296-8578-e830-4d6ba253d45c/Placeholder.mill/256x256Icon.ApSiOS01-75.webp',
+     ios:'https://apps.apple.com/nz/app/nurani-quran-audio-%E0%A6%A8-%E0%A6%B0-%E0%A6%A8/id6784673453', android:'com.mkhglab.nuraniquran'},
+    {name:'My Slate: Bangla Handwriting', desc:'Tracing practice, with every stroke scored', icon:A+'221/v4/0e/9f/da/0e9fda2b-0d03-7de4-3220-16d506bc6619/Placeholder.mill/256x256Icon.ApSiOS01-75.webp',
+     ios:'https://apps.apple.com/nz/app/my-slate-bangla-handwriting/id6804670053'},
+    {name:'AI Step Counter', desc:'Step & activity tracking', icon:P('q1cwd7_wJrNkCksX8FeCoEJYbm-4Mcku5aTAnfq4tMEcLD4PRVsxFaFmt7GoDQiQ6RMCeLOr4oKu7nJuLZ2BeQ'), android:'com.mkhglab.stepcounter'},
+    {name:'Android TV AI Remote', desc:'Control your TV from your phone', icon:P('I1rD3exPmuQUe9Oh3xnOmhceKYQrWwlz1CbQ_5VSKIX-sqMbjsrzcYeAWWXCP3ysCN4FKtLARIKAuvxBfgnk'), android:'com.mkhglab.smartremote'},
+    {name:'15 Lines Hifz Quran', desc:'15-line Saudi print with audio recitation', icon:P('4ExG4_MV2o_PwVexSvEI75DQyDEh_HB1VVBHkIFOJ2mN2Tf5dUeCu9NujQFkHLEuBEwLh4ZhFgSPoXH9si0-7g'), android:'com.addinsoft.hifzquran'},
+    {name:'Tasbih: Dhikr Counter', desc:'A simple digital tasbih', icon:P('FqyGloVGnkq4t2sf1LIhpj9VABTyYdF3v8LddNAeuA4ed0bQgCY7IUjcN_gXtfDIbp9M4w3jxakuHRbnsD3rOw'), android:'com.mkhglab.tasbih'},
+    {name:'Magic Slate', desc:'A drawing slate for kids', icon:P('Pux9Fh_slBd1dmZZzuVXJbcWs3FtnazULu4CVkh_wktrQn-FdSYMWvizETZfYMdGlYWPhf5Xuht5Aiw29tcv'), android:'com.mkhglab.slate'},
+    {name:'QR & Barcode Scanner', desc:'Fast Wi-Fi, QR & barcode scanner', icon:P('DzSME_G4aezQy8N0Is-Gy_vZMuBy0Ufjie-xCJp7OsVQVylpQdig8R0r2dvp7mDEGLGS-CrZuP93xLbZt3d7xV4'), android:'com.mkhglab.barcodescaner'},
+  ];
+  document.getElementById('appGrid').innerHTML = apps.map(a => `
+    <div class="app">
+      <img src="${a.icon}" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <div>
+        <h3>${a.name}</h3>
+        <p>${a.desc}</p>
+        <div class="stores">
+          ${a.ios ? `<a class="store" href="${a.ios}">${apple}App Store</a>` : ''}
+          ${a.android ? `<a class="store" href="https://play.google.com/store/apps/details?id=${a.android}">${play}Google Play</a>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+
+  const book = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8Z"/></svg>';
+  const langs = {Swift:'#F05138', Kotlin:'#A97BFF', Dart:'#00B4AB', 'Objective-C':'#438eff'};
+  const repos = [
+    ['MKHGLab/MKQRScanner','A lightweight, straightforward QR & barcode scanner for iOS','Swift'],
+    ['MKHGLab/KHRatingView','Star rating view for iOS','Swift'],
+    ['MKHGLab/KHProgressDialog','Progress dialog for iOS','Swift'],
+    ['MKHGLab/KHLoadingView','Loading view for iOS','Swift'],
+    ['kamrul-cse/AppDelegatePlug','A pluggable AppDelegate for iOS','Swift'],
+    ['kamrul-cse/CoordinatorPattern','The coordinator pattern on iOS, by example','Swift'],
+    ['kamrul-cse/SwiftUI-Navigation','Navigation patterns in SwiftUI','Swift'],
+    ['kamrul-cse/world_time','A world clock app in Flutter','Dart'],
+  ];
+  document.getElementById('ossGrid').innerHTML = repos.map(([r,d,l]) => `
+    <a class="repo" href="https://github.com/${r}">
+      <h3>${book}${r.split('/')[1]}</h3>
+      <p>${d}</p>
+      <small><span class="dot" style="background:${langs[l]}"></span>${l} · ${r.split('/')[0]}</small>
+    </a>`).join('');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
